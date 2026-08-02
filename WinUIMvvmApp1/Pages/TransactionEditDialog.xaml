@@ -1,0 +1,32 @@
+<ContentDialog
+    x:Class="WinUIMvvmApp1.Pages.TransactionEditDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Edit Transaction"
+    PrimaryButtonText="Save"
+    SecondaryButtonText="Cancel"
+    DefaultButton="Primary"
+    RequestedTheme="Light">
+
+    <StackPanel Spacing="12" MinWidth="380">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <RadioButton x:Name="StockInRadio" GroupName="EditTxType">
+                <TextBlock Text="Stock In" Foreground="#2ECC71" FontWeight="SemiBold"/>
+            </RadioButton>
+            <RadioButton x:Name="StockOutRadio" GroupName="EditTxType">
+                <TextBlock Text="Stock Out" Foreground="#E74C3C" FontWeight="SemiBold"/>
+            </RadioButton>
+        </StackPanel>
+
+        <ComboBox x:Name="ItemCombo" Header="Item" HorizontalAlignment="Stretch" DisplayMemberPath="Label"/>
+        <ComboBox x:Name="WarehouseCombo" Header="Warehouse / Location" HorizontalAlignment="Stretch" DisplayMemberPath="Name"/>
+        <ComboBox x:Name="StaffCombo" Header="Staff / Handler" HorizontalAlignment="Stretch" DisplayMemberPath="FullName"/>
+        <NumberBox x:Name="QuantityBox" Header="Quantity" Minimum="0" SpinButtonPlacementMode="Compact"/>
+        <NumberBox x:Name="UnitCostBox" Header="Unit Cost (optional)" Minimum="0" SpinButtonPlacementMode="Compact"/>
+        <TextBox x:Name="ReferenceNoBox" Header="Reference No." PlaceholderText="PO / invoice / work order no."/>
+        <TextBox x:Name="LinkedToBox" Header="Linked To (optional)" PlaceholderText="Machine ID, project, customer..."/>
+        <TextBox x:Name="RemarksBox" Header="Remarks" AcceptsReturn="True" Height="70" TextWrapping="Wrap"/>
+
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" FontSize="13" Visibility="Collapsed"/>
+    </StackPanel>
+</ContentDialog>

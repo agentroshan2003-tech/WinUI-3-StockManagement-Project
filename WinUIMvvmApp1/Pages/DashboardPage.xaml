@@ -1,0 +1,109 @@
+<Page
+    x:Class="WinUIMvvmApp1.Pages.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WinUIMvvmApp1.Pages"
+    xmlns:lvc="using:LiveChartsCore.SkiaSharpView.WinUI">
+
+    <ScrollViewer Padding="32">
+        <StackPanel Spacing="24">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Dashboard" Style="{StaticResource PageTitleTextStyle}"/>
+                    <TextBlock Text="Overview of your warehouse stock" Style="{StaticResource CaptionTextStyle}"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="Develop By - ❤️ Roshan Lal" Style="{StaticResource CaptionTextStyle}"
+                           VerticalAlignment="Top" HorizontalAlignment="Right"/>
+            </Grid>
+
+            <!-- Stat Cards -->
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <Border Style="{StaticResource StatCardBorderStyle}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Total Items" Style="{StaticResource CaptionTextStyle}" Foreground="{StaticResource MutedTextBrush}"/>
+                        <TextBlock x:Name="TotalItemsText" Text="0" Style="{StaticResource StatNumberTextStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StatCardBorderStyle}" Background="{StaticResource SuccessBrush}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="In Stock" Style="{StaticResource CaptionTextStyle}" Foreground="White" Opacity="0.85"/>
+                        <TextBlock x:Name="InStockText" Text="0" Style="{StaticResource StatNumberTextStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StatCardBorderStyle}" Background="{StaticResource WarningBrush}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Low Stock" Style="{StaticResource CaptionTextStyle}" Foreground="White" Opacity="0.85"/>
+                        <TextBlock x:Name="LowStockText" Text="0" Style="{StaticResource StatNumberTextStyle}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StatCardBorderStyle}" Background="{StaticResource DangerBrush}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Out of Stock" Style="{StaticResource CaptionTextStyle}" Foreground="White" Opacity="0.85"/>
+                        <TextBlock x:Name="OutOfStockText" Text="0" Style="{StaticResource StatNumberTextStyle}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Charts -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Stock by Category" Style="{StaticResource SubsectionTitleTextStyle}"/>
+                        <lvc:PieChart x:Name="CategoryPieChart" Height="260" LegendPosition="Bottom"/>
+                        <TextBlock x:Name="NoCategoryDataText" Text="No item data yet." Style="{StaticResource CaptionTextStyle}"
+                                   HorizontalAlignment="Center" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Daily Movement Trend (Last 30 Days)" Style="{StaticResource SubsectionTitleTextStyle}"/>
+                        <lvc:CartesianChart x:Name="TrendChart" Height="260"/>
+                        <TextBlock x:Name="NoTrendDataText" Text="No stock movement in the last 30 days." Style="{StaticResource CaptionTextStyle}"
+                                   HorizontalAlignment="Center" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Reorder Panel -->
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Items Needing Reorder" Style="{StaticResource SubsectionTitleTextStyle}"/>
+
+                    <ItemsControl x:Name="ReorderList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="local:ReorderRow">
+                                <Grid ColumnSpacing="16" Margin="0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{x:Bind Name}" Style="{StaticResource BodyTextStyle}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{x:Bind RemainingDisplay}" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="2" Background="{x:Bind BadgeColor}" CornerRadius="12" Padding="10,4">
+                                        <TextBlock Text="{x:Bind StatusText}" Foreground="White" FontSize="12"/>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock x:Name="NoReorderText" Text="No items currently need reordering." Style="{StaticResource CaptionTextStyle}" Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

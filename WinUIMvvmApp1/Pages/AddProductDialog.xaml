@@ -1,0 +1,32 @@
+<ContentDialog
+    x:Class="WinUIMvvmApp1.Pages.AddProductDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Add Product"
+    PrimaryButtonText="Add"
+    SecondaryButtonText="Cancel"
+    DefaultButton="Primary">
+
+    <StackPanel Spacing="12" MinWidth="360">
+        <TextBox x:Name="ItemCodeBox" Header="SKU / Item Code" PlaceholderText="e.g. SKU006"/>
+        <TextBox x:Name="NameBox" Header="Product Name" PlaceholderText="e.g. Hydraulic Hose Clamp"/>
+
+        <ComboBox x:Name="CategoryCombo" Header="Category" HorizontalAlignment="Stretch"
+                  DisplayMemberPath="Name" PlaceholderText="Select category"/>
+
+        <TextBox x:Name="UnitBox" Header="Unit of Measure" PlaceholderText="pcs, kg, litre, bag..."/>
+
+        <Grid ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <NumberBox Grid.Column="0" x:Name="StockBox" Header="Current Stock" Minimum="0" SpinButtonPlacementMode="Compact"/>
+            <NumberBox Grid.Column="1" x:Name="ReorderLevelBox" Header="Reorder Level" Minimum="0" SpinButtonPlacementMode="Compact"/>
+        </Grid>
+
+        <NumberBox x:Name="UnitCostBox" Header="Unit Cost" Minimum="0" SpinButtonPlacementMode="Compact"/>
+
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" FontSize="13" Visibility="Collapsed"/>
+    </StackPanel>
+</ContentDialog>

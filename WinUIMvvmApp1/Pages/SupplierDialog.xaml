@@ -1,0 +1,18 @@
+<ContentDialog
+    x:Class="WinUIMvvmApp1.Pages.SupplierDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Supplier"
+    PrimaryButtonText="Save"
+    SecondaryButtonText="Cancel"
+    DefaultButton="Primary">
+
+    <StackPanel Spacing="12" MinWidth="360">
+        <TextBox x:Name="NameBox" Header="Supplier Name" PlaceholderText="e.g. Acme Hardware Co."/>
+        <TextBox x:Name="ContactNumberBox" Header="Contact Number" PlaceholderText="e.g. +1 555 0100"/>
+        <TextBox x:Name="EmailBox" Header="Email" PlaceholderText="e.g. sales@acme.com"/>
+        <TextBox x:Name="AddressBox" Header="Address" PlaceholderText="Street, City, Country"/>
+        <ToggleSwitch x:Name="ActiveToggle" Header="Active" IsOn="True"/>
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" FontSize="13" Visibility="Collapsed"/>
+    </StackPanel>
+</ContentDialog>

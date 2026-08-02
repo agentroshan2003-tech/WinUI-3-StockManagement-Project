@@ -1,0 +1,83 @@
+<Page
+    x:Class="WinUIMvvmApp1.Pages.WarehousesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WinUIMvvmApp1.Pages">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#1B4FB0"/>
+        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White"/>
+        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#153D8A"/>
+        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White"/>
+        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#1B4FB0"/>
+        <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#153D8A"/>
+    </Page.Resources>
+
+    <Grid Padding="32">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="16" Margin="0,0,0,8">
+            <TextBlock Text="Warehouses" Style="{StaticResource PageTitleTextStyle}" VerticalAlignment="Center"/>
+            <Button Content="+ Add Warehouse" Click="AddWarehouse_Click" Style="{StaticResource PrimaryActionButtonStyle}"
+                    VerticalAlignment="Center" HorizontalAlignment="Right"/>
+        </StackPanel>
+        <TextBlock Grid.Row="1" Text="Storage locations and sites" Style="{StaticResource CaptionTextStyle}" Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="2">
+            <Border Style="{StaticResource CardBorderStyle}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Background="{StaticResource PrimaryBackgroundBrush}" Padding="20,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="140"/>
+                            <ColumnDefinition Width="160"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Name" Foreground="White" FontFamily="Segoe UI Semibold" FontSize="13"/>
+                        <TextBlock Grid.Column="1" Text="Address" Foreground="White" FontFamily="Segoe UI Semibold" FontSize="13"/>
+                        <TextBlock Grid.Column="2" Text="Reorder %" Foreground="White" FontFamily="Segoe UI Semibold" FontSize="13"/>
+                        <TextBlock Grid.Column="3" Text="Actions" Foreground="White" FontFamily="Segoe UI Semibold" FontSize="13"/>
+                    </Grid>
+
+                    <ListView Grid.Row="1" x:Name="WarehousesList" SelectionMode="None">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="local:WarehouseRow">
+                                <Grid Padding="20,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="220"/>
+                                        <ColumnDefinition Width="140"/>
+                                        <ColumnDefinition Width="160"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{x:Bind Name}" Style="{StaticResource BodyTextStyle}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{x:Bind Address}" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="{x:Bind ReorderThresholdDisplay}" Style="{StaticResource CaptionTextStyle}" VerticalAlignment="Center"/>
+                                    <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="8">
+                                        <Button Content="Edit" Padding="10,6" Tag="{x:Bind}" Click="EditWarehouse_Click"/>
+                                        <Button Content="Delete" Padding="10,6" Tag="{x:Bind}" Click="DeleteWarehouse_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <StackPanel x:Name="EmptyState" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8">
+                <TextBlock Text="No warehouses yet" Style="{StaticResource SubsectionTitleTextStyle}" HorizontalAlignment="Center"/>
+                <TextBlock Text="Click &quot;+ Add Warehouse&quot; to create your first location." Style="{StaticResource CaptionTextStyle}" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <ProgressRing x:Name="LoadingRing" IsActive="False" Width="32" Height="32" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Grid>
+    </Grid>
+</Page>

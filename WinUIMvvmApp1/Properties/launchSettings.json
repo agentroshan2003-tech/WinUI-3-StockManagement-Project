@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "WinUIMvvmApp1 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "WinUIMvvmApp1 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<ContentDialog
+    x:Class="WinUIMvvmApp1.Pages.WarehouseDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Warehouse"
+    PrimaryButtonText="Save"
+    SecondaryButtonText="Cancel"
+    DefaultButton="Primary">
+
+    <StackPanel Spacing="12" MinWidth="360">
+        <TextBox x:Name="NameBox" Header="Warehouse Name" PlaceholderText="e.g. Main Warehouse"/>
+        <TextBox x:Name="AddressBox" Header="Address" PlaceholderText="Street, City, Country"/>
+        <TextBox x:Name="CapacityNoteBox" Header="Capacity Note" PlaceholderText="e.g. 500 pallets, 2 loading docks"/>
+        <NumberBox x:Name="ReorderThresholdBox" Header="Reorder Threshold %" Minimum="0" Maximum="100" SpinButtonPlacementMode="Compact"/>
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" FontSize="13" Visibility="Collapsed"/>
+    </StackPanel>
+</ContentDialog>
