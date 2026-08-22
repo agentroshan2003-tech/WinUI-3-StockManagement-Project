@@ -5,19 +5,19 @@
   xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  xmlns:systemai="http://schemas.microsoft.com/appx/manifest/systemai/windows10"
-  IgnorableNamespaces="uap rescap systemai">
+  xmlns:uap18="http://schemas.microsoft.com/appx/manifest/uap/windows10/18"
+  IgnorableNamespaces="uap rescap uap18">
 
   <Identity
-    Name="B78CBA37-5F44-477D-BB5A-87A0FCF1322D"
-    Publisher="CN=AppPublisher"
-    Version="1.0.0.0" />
+    Name="INDOROMATECHSOLUTION.ConstructionSiteManagement"
+    Publisher="CN=1B094B09-2EFE-45A8-8B68-4BA70DC01328"
+    Version="0.1.2.0" />
 
-  <mp:PhoneIdentity PhoneProductId="B78CBA37-5F44-477D-BB5A-87A0FCF1322D" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
+  <mp:PhoneIdentity PhoneProductId="a1b86ae3-99c1-4ca5-8486-9afb2581875d" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
-    <DisplayName>Construction Stock Management</DisplayName>
-    <PublisherDisplayName>AppPublisher</PublisherDisplayName>
+    <DisplayName>Construction Site Management</DisplayName>
+    <PublisherDisplayName>INDOROMA TECH SOLUTION</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
@@ -33,21 +33,30 @@
   <Applications>
     <Application Id="App"
       Executable="$targetnametoken$.exe"
-      EntryPoint="$targetentrypoint$">
+      EntryPoint="Windows.FullTrustApplication" uap18:RuntimeBehavior="packagedClassicApp">
       <uap:VisualElements
-        DisplayName="Construction Stock Management"
+        DisplayName="Construction Site Management"
         Description="Construction Stock Management"
         BackgroundColor="transparent"
-        Square150x150Logo="Assets\Square150x150Logo.png"
-        Square44x44Logo="Assets\Square44x44Logo.png">
-        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
-        <uap:SplashScreen Image="Assets\SplashScreen.png" />
+        Square44x44Logo="Assets\StoreLogo.png" Square150x150Logo="Assets\StoreLogo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\StoreLogo.png"  ShortName="logo" Square310x310Logo="Assets\StoreLogo.png" Square71x71Logo="Assets\StoreLogo.png">
+          <uap:ShowNameOnTiles>
+            <uap:ShowOn Tile="square310x310Logo"/>
+            <uap:ShowOn Tile="wide310x150Logo"/>
+            <uap:ShowOn Tile="square150x150Logo"/>
+          </uap:ShowNameOnTiles>
+        </uap:DefaultTile >
+        <uap:SplashScreen Image="Assets\StoreLogo.png" />
+        <uap:LockScreen BadgeLogo="Assets\StoreLogo.png" Notification="badge"/>
       </uap:VisualElements>
     </Application>
   </Applications>
 
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
-    <systemai:Capability Name="systemAIModels"/>
   </Capabilities>
 </Package>
+
+
+
+

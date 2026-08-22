@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- Clean High Vis Background -->
+  <rect width="512" height="512" rx="112" fill="#FAB005" />
+  <!-- Dark Structure / Helmet combo -->
+  <g fill="#1E293B">
+    <!-- Hard Hat Base Contour -->
+    <path d="M100 280 C100 160 210 120 256 120 C302 120 412 160 412 280 H430 C440 280 440 296 420 300 C370 310 290 320 256 320 C222 320 142 310 92 300 C72 296 72 280 82 280 Z" />
+    <!-- Shield/Visor Peak -->
+    <path d="M130 315 L256 340 L382 315 L350 400 H162 Z" fill="#0F172A"/>
+    <!-- Negative Space Skylines / Ridges on Hat -->
+    <rect x="180" y="140" width="24" height="100" rx="12" fill="#FAB005" />
+    <rect x="244" y="130" width="24" height="110" rx="12" fill="#FAB005" />
+    <rect x="308" y="140" width="24" height="100" rx="12" fill="#FAB005" />
+  </g>
+</svg>
